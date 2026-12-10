@@ -1,8 +1,35 @@
-from utilisateur import afficher_utilisateur, modifier_utilisateur, saisir_utilisateur
 
-utilisateur = {}
-saisir_utilisateur(utilisateur)
-afficher_utilisateur(utilisateur)
-modifier_utilisateur(utilisateur)
-afficher_utilisateur(utilisateur)
+from datetime import datetime
+def saisir_montant(message="Montant : "):
+    """Demande un montant positif (accepte la virgule)."""
+    while True:
+        try:
+            montant = float(input(message).strip().replace(",", "."))
+            if 0 < montant < float("inf"):
+                return round(montant, 2)
+        except ValueError:
+            pass
+        print("Montant invalide.")
+
+
+def saisir_date(message="Date (AAAA-MM-JJ) : "):
+    """Demande une date valide et la retourne au format AAAA-MM-JJ."""
+    while True:
+        try:
+            saisie = input(message).strip()
+            return datetime.strptime(saisie, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            print("Date invalide.")
+
+
+def ajouter_depense(depenses, montant, categorie, date, description):
+    """Ajoute une dépense avec un numéro unique et la retourne."""
+    numero = max((d["numero"] for d in depenses), default=0) + 1
+    depense = {"numero": numero, "montant": montant, "categorie": categorie,
+               "date": date, "description": description}
+    depenses.append(depense)
+    return depense
+
+
+
 

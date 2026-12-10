@@ -74,6 +74,27 @@ def filtrer_par_categorie(depenses, categorie):
 def filtrer_par_montant(depenses, minimum, maximum):
     """Dépenses dont le montant est entre minimum et maximum inclus."""
     return [d for d in depenses if minimum <= d["montant"] <= maximum]
+def total_depenses(depenses):
+    return round(sum(d["montant"] for d in depenses), 2)
+
+
+def depense_moyenne(depenses):
+    if not depenses:
+        return 0
+    return round(total_depenses(depenses) / len(depenses), 2)
+
+
+def depense_maximale(depenses):
+    """Retourne la dépense la plus élevée, ou None si la liste est vide."""
+    return max(depenses, key=lambda d: d["montant"], default=None)
+
+
+def total_par_categorie(depenses):
+    totaux = {}
+    for d in depenses:
+        cat = d["categorie"].capitalize()
+        totaux[cat] = round(totaux.get(cat, 0) + d["montant"], 2)
+    return totaux
 
 
 

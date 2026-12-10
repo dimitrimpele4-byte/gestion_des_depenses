@@ -60,6 +60,20 @@ def rechercher_depense(depenses, numero):
         if depense["numero"] == numero:
             return indice
     return -1
+def filtrer_par_periode(depenses, debut, fin):
+    """Dépenses entre deux dates incluses (AAAA-MM-JJ)."""
+    return [d for d in depenses if debut <= d["date"] <= fin]
+
+
+def filtrer_par_categorie(depenses, categorie):
+    """Dépenses d'une catégorie, sans tenir compte de la casse."""
+    return [d for d in depenses
+            if d["categorie"].casefold() == categorie.casefold()]
+
+
+def filtrer_par_montant(depenses, minimum, maximum):
+    """Dépenses dont le montant est entre minimum et maximum inclus."""
+    return [d for d in depenses if minimum <= d["montant"] <= maximum]
 
 
 

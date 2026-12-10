@@ -45,6 +45,15 @@ def modifier_depense(depenses, numero, **changements):
                     depense[cle] = valeur
             return True
     return False
+def afficher_depenses(depenses):
+    """Affiche les dépenses sous forme de tableau."""
+    if not depenses:
+        print("Aucune dépense.")
+        return
+    print(f"{'N°':<5}{'Montant':>10}  {'Catégorie':<15}{'Date':<12}Description")
+    for d in depenses:
+        print(f"{d['numero']:<5}{d['montant']:>10.2f}  {d['categorie']:<15}"
+              f"{d['date']:<12}{d['description']}")
 
 
 

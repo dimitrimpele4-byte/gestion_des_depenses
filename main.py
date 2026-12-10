@@ -54,6 +54,12 @@ def afficher_depenses(depenses):
     for d in depenses:
         print(f"{d['numero']:<5}{d['montant']:>10.2f}  {d['categorie']:<15}"
               f"{d['date']:<12}{d['description']}")
+def rechercher_depense(depenses, numero):
+    """Retourne l'indice de la dépense, ou -1 si elle est absente."""
+    for indice, depense in enumerate(depenses):
+        if depense["numero"] == numero:
+            return indice
+    return -1
 
 
 

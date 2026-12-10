@@ -29,6 +29,13 @@ def ajouter_depense(depenses, montant, categorie, date, description):
                "date": date, "description": description}
     depenses.append(depense)
     return depense
+def supprimer_depense(depenses, numero):
+    """Supprime la dépense. Retourne False si elle n'existe pas."""
+    for indice, depense in enumerate(depenses):
+        if depense["numero"] == numero:
+            del depenses[indice]
+            return True
+    return False
 
 
 

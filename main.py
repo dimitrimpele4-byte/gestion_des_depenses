@@ -36,6 +36,15 @@ def supprimer_depense(depenses, numero):
             del depenses[indice]
             return True
     return False
+def modifier_depense(depenses, numero, **changements):
+    """Modifie les champs fournis. Retourne False si introuvable."""
+    for depense in depenses:
+        if depense["numero"] == numero:
+            for cle, valeur in changements.items():
+                if cle != "numero" and cle in depense:
+                    depense[cle] = valeur
+            return True
+    return False
 
 
 

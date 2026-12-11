@@ -1,11 +1,12 @@
 
 FICHIER = "donnees.json"
-def sauvegarder_depenses(depenses, fichier=FICHIER):
-    """Enregistre les dépenses sans toucher au profil."""
+def charger_depenses(fichier=FICHIER):
     donnees = lire_donnees(fichier)
-    donnees["depenses"] = depenses
-    with open(fichier, "w", encoding="utf-8") as f:
-        json.dump(donnees, f, ensure_ascii=False, indent=4)
+    if not isinstance(donnees, dict):
+        return {}
+    utilisateur = donnees.get("utilisateur", {})
+    return utilisateur if isinstance(utilisateur, dict) else {}
+
 
 
 
